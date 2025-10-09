@@ -7,6 +7,13 @@
 @import url('https://fonts.googleapis.com/css?family=Poppins:100,100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i');
 @import url('https://fonts.googleapis.com/css?family=Raleway:100,400,600,700,900&display=swap');
 @import url('https://fonts.googleapis.com/css?family=Lato:300,400,700,900&display=swap');
+/* === Fuente personalizada Palazzo === */
+@font-face {
+  font-family: 'Bentosa';
+  src: url('../fonts/Bentosa.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
 
 /*****---------------------------------------- 1) font-family: 'Rajdhani', sans-serif;
  2) font-family: 'Poppins', sans-serif;
@@ -391,7 +398,7 @@ ul.email li a {
 /** banner section **/
 
 .banner_main {
-     background: url(../images/banner.jpg);
+     background: url(../images/bannerF.jpg);
      background-repeat: no-repeat;
      padding-top: 190px;
      background-size: 100% 100%;
@@ -404,15 +411,21 @@ ul.email li a {
 .text-bg {
      text-align: left;
      padding-left: 100px;
+     
 }
 
 .text-bg h1 {
-     text-transform: uppercase;
+     text-transform: none;
+     
      color: #fff;
+     font-family: 'Bentosa';
+     
      font-size: 140px;
      line-height: 140px;
      padding-bottom: 35px;
-     font-weight: bold;
+     font-weight: normal;
+
+
 }
 
 .text-bg span {
@@ -429,6 +442,7 @@ ul.email li a {
      font-weight: 500;
      padding-bottom: 20px;
      display: block;
+     
 }
 
 .text-bg figure img {
@@ -512,6 +526,7 @@ ul.email li a {
 
 
 /** end banner section **/
+
 
 .titlepage {
      text-align: center;
@@ -627,7 +642,7 @@ ul.email li a {
 /** about section **/
 
 .about {
-     background: url(../images/about_bg.jpg);
+     background: url(../images/about_bgee.jpg);
      background-size: 100% 100%;
      background-repeat: no-repeat;
      height: 100vh;
@@ -638,8 +653,13 @@ ul.email li a {
 }
 
 .about .titlepage {
-     text-align: left;
-     padding-bottom: 0;
+     
+  text-align: left;            /* Alinea todo el texto a la izquierda */
+  margin-left: 0;              /* Quita márgenes innecesarios */
+  padding-left: 5%;            /* Añade espacio interno sutil */
+  max-width: 45%;              /* Evita que el bloque invada la foto */
+
+
 }
 
 .about .titlepage h2 {
@@ -755,7 +775,7 @@ ul.email li a {
 /** contact **/
 
 .contact {
-     background: url(../images/contact.jpg);
+     background: url(../images/contacwt2.jpg);
      background-size: 100% 100%;
      background-repeat: no-repeat;
      padding: 90px 0;
@@ -955,6 +975,123 @@ ul.infometion li a:hover {
      color: #000;
 }
 
+/* Centrar y estilizar el mapa en contacto */
+.map-centered {
+  max-width: 960px;      /* ancho cómodo en desktop */
+  margin: 0 auto;        /* centra horizontalmente */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,.20);
+}
+
+/* Espacios de la sección */
+#contact.contact {
+  padding-top: 50px;
+  padding-bottom: 70px;
+}
+.email a i.fa-whatsapp {
+  font-size: 18px;
+  vertical-align: middle;
+}
+.email a:hover {
+  color: var(--brand-primary);
+}
+.infometion i {
+  font-size: 16px;
+  vertical-align: middle;
+}
+.infometion a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  transition: color .2s ease;
+}
+.infometion a:hover {
+  color: var(--brand-primary);
+}
+.infometion a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  transition: color .2s ease;
+}
+
+.infometion a:hover {
+  color: var(--brand-primary);
+}
+
+.infometion i {
+  font-size: 15px;
+  vertical-align: middle;
+}
 
 /** end footer **/
+
+/* ====== Imagen del logotipo en el banner ====== */
+.logo-hero {
+  width: 100%;               /* Ajusta el ancho relativo al contenedor */
+  height: auto;             /* Mantiene proporción */
+  display: block;
+  margin: 0 auto;           /* Centrado horizontal */
+  filter: drop-shadow(0px 4px 12px rgba(0,0,0,0.3)); /* Sutil sombra elegante */
+}
+
+/* Para asegurar buena escala en pantallas pequeñas */
+@media (max-width: 768px) {
+  .logo-hero {
+    width: 65%;
+  }
+}
+
+/* Botón flotante de WhatsApp */
+.btn-wsp {
+  position: fixed;
+  width: 70px;
+  height: 70px;
+  line-height: 70px;
+  bottom: 35px;
+  right: 35px;
+  background: #aa020d; /* verde WhatsApp */
+  color: #fff;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 38px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 999; /* un poco menos que las flechas */
+  transition: all 0.3s ease;
+}
+
+.btn-wsp:hover {
+  background: #aa020d;
+  transform: scale(1.1);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Asegurar visibilidad de las flechas del carrusel */
+.carousel-control-prev,
+.carousel-control-next {
+  z-index: 1000 !important; /* mayor que el botón */
+}
+/* Controles del carrusel sobre cualquier overlay */
+.carousel-control-prev,
+.carousel-control-next {
+  z-index: 1001 !important;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #1f1f1f;              /* círculo negro */
+  opacity: 1;                        /* evita transparencias raras */
+  display: flex; align-items: center; justify-content: center;
+}
+
+.carousel-control-prev i,
+.carousel-control-next i {
+  color: #fff;                       /* flecha blanca */
+  font-size: 20px;
+}
+
+/* Asegura que el botón flotante no tape las flechas */
+.btn-wsp { z-index: 999; }
 
